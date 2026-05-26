@@ -1,8 +1,10 @@
-# Railway service: set Root Directory to Frontend
+# Config path in Railway UI: /Frontend/railway.toml
+# Root Directory: leave EMPTY (repo root) so shared/ is in the build context.
+
 [build]
 builder = "NIXPACKS"
-buildCommand = "npm install && npm run build"
+buildCommand = "npm run build:frontend"
 
 [deploy]
-startCommand = "npm start"
+startCommand = "npm run start:frontend"
 restartPolicyType = "ON_FAILURE"

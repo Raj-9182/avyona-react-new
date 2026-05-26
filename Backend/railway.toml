@@ -1,9 +1,12 @@
-# Railway service: set Root Directory to Backend
+# Config path in Railway UI: /Backend/railway.toml
+# Root Directory: leave EMPTY (repo root) so shared/ is in the build context.
+
 [build]
 builder = "NIXPACKS"
+buildCommand = "npm run build:backend"
 
 [deploy]
-startCommand = "npm start"
+startCommand = "npm run start:backend"
 healthcheckPath = "/api/v1/health"
 healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"

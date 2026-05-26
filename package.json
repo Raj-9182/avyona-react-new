@@ -1,0 +1,17 @@
+{
+  "name": "avyona-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Avyona monorepo root — Railway/Nixpacks entry; each service uses --prefix scripts below.",
+  "scripts": {
+    "build:backend": "npm install --prefix Backend",
+    "start:backend": "npm start --prefix Backend",
+    "build:frontend": "npm install --prefix Frontend && npm run build --prefix Frontend",
+    "start:frontend": "npm start --prefix Frontend",
+    "build:dashboard": "npm install --prefix Dashboard && npm run build --prefix Dashboard",
+    "start:dashboard": "npm start --prefix Dashboard"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

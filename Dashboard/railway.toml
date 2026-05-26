@@ -1,8 +1,10 @@
-# Railway service: set Root Directory to Dashboard
+# Config path in Railway UI: /Dashboard/railway.toml
+# Root Directory: leave EMPTY (repo root) so shared/ is in the build context.
+
 [build]
 builder = "NIXPACKS"
-buildCommand = "npm install && npm run build"
+buildCommand = "npm run build:dashboard"
 
 [deploy]
-startCommand = "npm start"
+startCommand = "npm run start:dashboard"
 restartPolicyType = "ON_FAILURE"

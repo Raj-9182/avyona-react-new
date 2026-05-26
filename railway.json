@@ -2,28 +2,35 @@
   "$schema": "https://railway.com/railway.schema.json",
   "services": {
     "api": {
-      "rootDirectory": "Backend",
-      "build": { "builder": "NIXPACKS" },
+      "build": {
+        "builder": "NIXPACKS",
+        "buildCommand": "npm run build:backend"
+      },
       "deploy": {
-        "startCommand": "npm start",
+        "startCommand": "npm run start:backend",
         "healthcheckPath": "/api/v1/health"
-      }
+      },
+      "watchPatterns": ["Backend/**", "shared/**", "package.json"]
     },
     "storefront": {
-      "rootDirectory": "Frontend",
       "build": {
         "builder": "NIXPACKS",
-        "buildCommand": "npm install && npm run build"
+        "buildCommand": "npm run build:frontend"
       },
-      "deploy": { "startCommand": "npm start" }
+      "deploy": {
+        "startCommand": "npm run start:frontend"
+      },
+      "watchPatterns": ["Frontend/**", "shared/**", "package.json"]
     },
     "dashboard": {
-      "rootDirectory": "Dashboard",
       "build": {
         "builder": "NIXPACKS",
-        "buildCommand": "npm install && npm run build"
+        "buildCommand": "npm run build:dashboard"
       },
-      "deploy": { "startCommand": "npm start" }
+      "deploy": {
+        "startCommand": "npm run start:dashboard"
+      },
+      "watchPatterns": ["Dashboard/**", "shared/**", "package.json"]
     }
   }
 }
