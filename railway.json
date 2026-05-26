@@ -1,0 +1,29 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "services": {
+    "api": {
+      "rootDirectory": "Backend",
+      "build": { "builder": "NIXPACKS" },
+      "deploy": {
+        "startCommand": "npm start",
+        "healthcheckPath": "/api/v1/health"
+      }
+    },
+    "storefront": {
+      "rootDirectory": "Frontend",
+      "build": {
+        "builder": "NIXPACKS",
+        "buildCommand": "npm install && npm run build"
+      },
+      "deploy": { "startCommand": "npm start" }
+    },
+    "dashboard": {
+      "rootDirectory": "Dashboard",
+      "build": {
+        "builder": "NIXPACKS",
+        "buildCommand": "npm install && npm run build"
+      },
+      "deploy": { "startCommand": "npm start" }
+    }
+  }
+}

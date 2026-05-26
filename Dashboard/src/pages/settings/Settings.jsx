@@ -9,6 +9,7 @@ import {
   setSettingValue
 } from "../../../../shared/appSettings";
 import { ManageAccessPanel } from "./ManageAccess";
+import { API_MEDIA_ORIGIN } from "../../config/env.js";
 
 const MANAGE_ACCESS_SECTION = {
   id: "manage-access",
@@ -75,9 +76,6 @@ function renderFieldControl(field, value, onChange) {
   );
 }
 
-const API_MEDIA_ORIGIN = (import.meta.env?.VITE_API_BASE_URL || "http://localhost:4000/api/v1")
-  .replace(/\/api\/v\d+\/?$/i, "")
-  .replace(/\/$/, "");
 const allowedBrandAssetExtensions = new Set(["png", "jpg", "jpeg", "webp", "svg"]);
 const logoMaxSizeBytes = 2 * 1024 * 1024;
 const faviconMaxSizeBytes = 1 * 1024 * 1024;

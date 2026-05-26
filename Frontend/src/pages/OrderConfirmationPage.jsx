@@ -4,8 +4,7 @@ import { formatCurrency } from "../utils/storefront";
 import ProductCard from "../components/product/ProductCard";
 import { trackStorefrontOrder } from "../api/orderApi";
 import { getCustomerToken } from "../api/customerApi";
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api/v1";
+import { API_BASE_URL } from "../config/env.js";
 
 const PAYMENT_LABELS = {
   cod: "Cash on Delivery",

@@ -2,6 +2,7 @@ import React from "react";
 import { FaPlus, FaTimes } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { createProduct, fetchCategories, updateProduct, uploadAdminImage } from "../../api/adminApi";
+import { resolveUploadUrl } from "../../config/env.js";
 import {
   createEmptySpecGroup,
   createEmptySpecItem,
@@ -637,7 +638,7 @@ export default function AddProduct({ initialProductData = null, mode = "add" }) 
       if (image.file) {
         const response = await uploadAdminImage(image.file);
         const uploadedUrl = response.data?.data?.url || "";
-        uploadedUrls.push(uploadedUrl.startsWith("/uploads/") ? `http://localhost:4000${uploadedUrl}` : uploadedUrl);
+        uploadedUrls.push(resolveUploadUrl(uploadedUrl));
       } else if (image.url) {
         uploadedUrls.push(image.url);
       }

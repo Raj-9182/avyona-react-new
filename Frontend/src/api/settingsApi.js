@@ -1,3 +1,5 @@
+import { API_BASE_URL } from "../config/env.js";
+
 const settingsCache = new Map();
 const CACHE_TTL_MS = 0;
 
@@ -16,16 +18,13 @@ async function fetchCachedJson(url, errorMessage) {
 }
 
 export async function fetchPublicSettings() {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api/v1";
-  return fetchCachedJson(`${apiBaseUrl}/settings/public`, "Unable to fetch public settings");
+  return fetchCachedJson(`${API_BASE_URL}/settings/public`, "Unable to fetch public settings");
 }
 
 export async function fetchGeneralSettings() {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api/v1";
-  return fetchCachedJson(`${apiBaseUrl}/settings/general`, "Unable to fetch general settings");
+  return fetchCachedJson(`${API_BASE_URL}/settings/general`, "Unable to fetch general settings");
 }
 
 export async function fetchPublicBrowseCategoriesSettings() {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api/v1";
-  return fetchCachedJson(`${apiBaseUrl}/settings/public/homepage/browse-categories`, "Unable to fetch Browse Categories settings");
+  return fetchCachedJson(`${API_BASE_URL}/settings/public/homepage/browse-categories`, "Unable to fetch Browse Categories settings");
 }

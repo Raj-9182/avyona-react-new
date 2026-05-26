@@ -13,6 +13,7 @@ import { couponRules } from "../../shared/coupons";
 import { DEFAULT_APP_SETTINGS, getPublicSettings, mergeSettings } from "../../shared/appSettings";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import { usePersistentState } from "./hooks/usePersistentState";
+import { API_MEDIA_ORIGIN } from "./config/env.js";
 
 const AccountPage = lazy(() => import("./pages/AccountPage"));
 const BlogPage = lazy(() => import("./pages/BlogPage"));
@@ -38,9 +39,6 @@ const AUTH_STORAGE_KEY = "avyonaAuthUser";
 const ACCOUNT_STORAGE_KEY = "avyonaAccounts";
 const CUSTOMER_PROFILE_KEY = "avyonaCustomerProfile";
 const ORDER_STORAGE_KEY = "avyonaOrders";
-const API_MEDIA_ORIGIN = (import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api/v1")
-  .replace(/\/api\/v\d+\/?$/i, "")
-  .replace(/\/$/, "");
 const GENERAL_SETTINGS_FALLBACK = {
   ...DEFAULT_APP_SETTINGS.general,
   storeName: "Avyona",

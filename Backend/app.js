@@ -2,7 +2,7 @@ import cors from "cors";
 import express from "express";
 import morgan from "morgan";
 import path from "path";
-import { env } from "./config/env.js";
+import { env, getCorsOrigins } from "./config/env.js";
 import { getRobotsTxt, getSitemapXml } from "./controllers/seoController.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 import { rateLimit } from "./middlewares/rateLimit.js";
@@ -11,17 +11,7 @@ import v1Routes from "./routes/v1/index.js";
 
 const app = express();
 const uploadDirectory = path.resolve(process.cwd(), "uploads");
-const allowedOrigins = new Set(
-  env.nodeEnv === "production"
-    ? [env.frontendOrigin, env.siteUrl].filter(Boolean)
-    : [
-      env.frontendOrigin,
-      "http://localhost:5173",
-      "http://localhost:5174",
-      "http://127.0.0.1:5173",
-      "http://127.0.0.1:5174"
-    ]
-);
+const allowedOrigins = getCorsOrigins();
 const apiRateLimit = rateLimit({ windowMs: 60_000, max: 900, keyPrefix: "api" });
 const cacheablePublicApiPattern = /^\/api\/v1\/(products(?:\/[^/?]+)?|categories\/tree|settings\/public(?:\/.*)?|coupons|seo\/page)(?:[/?]|$)/;
 
@@ -65,8 +55,8 @@ app.get("/", (_request, response) => {
     success: true,
     message: "Avyona backend API is running",
     links: {
-      frontend: "http://localhost:5173",
-      dashboard: "http://localhost:5174",
+      frontend: env.frontendOrigin,
+      dashboard: env.dashboardOrigin,
       health: "/api/v1/health",
       apiBase: "/api/v1"
     }

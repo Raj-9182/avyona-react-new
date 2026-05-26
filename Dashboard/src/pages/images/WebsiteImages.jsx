@@ -6,13 +6,7 @@ import {
   updateWebsiteImage,
   uploadAdminImage
 } from "../../api/adminApi";
-
-function getPreviewUrl(url) {
-  if (!url) return "";
-  if (/^(data:|blob:|https?:)/i.test(url)) return url;
-  if (url.startsWith("/uploads/")) return `http://localhost:4000${url}`;
-  return url;
-}
+import { resolveUploadUrl as getPreviewUrl } from "../../config/env.js";
 
 function formatSource(source) {
   if (source === "uploaded") return "Uploaded";

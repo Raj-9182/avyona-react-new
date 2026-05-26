@@ -1,9 +1,10 @@
+import { API_BASE_URL } from "../config/env.js";
+
 const categoryCache = new Map();
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 export async function fetchCategoryTree() {
-  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api/v1";
-  const url = `${apiBaseUrl}/categories/tree`;
+  const url = `${API_BASE_URL}/categories/tree`;
   const cached = categoryCache.get(url);
   if (cached && cached.expiresAt > Date.now()) return cached.data;
 

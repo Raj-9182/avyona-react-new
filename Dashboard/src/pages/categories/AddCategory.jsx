@@ -7,6 +7,7 @@ import {
   updateCategory,
   uploadAdminImage
 } from "../../api/adminApi";
+import { resolveUploadUrl } from "../../config/env.js";
 
 function createSlug(value) {
   return String(value || "")
@@ -16,12 +17,7 @@ function createSlug(value) {
     .replace(/^-+|-+$/g, "");
 }
 
-function getPreviewUrl(url) {
-  if (!url) return "";
-  if (/^(data:|blob:|https?:)/i.test(url)) return url;
-  if (url.startsWith("/uploads/")) return `http://localhost:4000${url}`;
-  return url;
-}
+const getPreviewUrl = resolveUploadUrl;
 
 function normalizeCategoryForm(category = {}) {
   return {
@@ -191,7 +187,7 @@ export default function AddCategory() {
     try {
       const response = await uploadAdminImage(file);
       const uploadedUrl = response.data?.data?.url || "";
-      setFormValue(field, uploadedUrl.startsWith("/uploads/") ? `http://localhost:4000${uploadedUrl}` : uploadedUrl);
+      setFormValue(field, resolveUploadUrl(uploadedUrl));
     } catch (error) {
       setMessageTone("error");
       setStatusMessage(error.response?.data?.message || "Unable to upload image.");

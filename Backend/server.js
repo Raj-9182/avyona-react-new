@@ -27,8 +27,8 @@ async function startServer() {
     console.warn(`MySQL connection not ready: ${error.message}`);
   }
 
-  app.listen(env.port, () => {
-    console.log(`Avyona backend listening on http://localhost:${env.port}`);
+  app.listen(env.port, "0.0.0.0", () => {
+    console.log(`Avyona backend listening on port ${env.port} (NODE_ENV=${env.nodeEnv})`);
   });
 
   // Run once 15 s after startup, then every 24 hours

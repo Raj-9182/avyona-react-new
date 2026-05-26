@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { fetchAdminSettings, fetchBrowseCategoriesSettings, fetchCategories, fetchHomepageSectionSettings, fetchProducts, updateAdminSettings, updateBrowseCategoriesSettings, updateCategory, updateHomepageSectionSettings, uploadAdminImage, uploadAdminMedia } from "../../api/adminApi";
+import { resolveUploadUrl } from "../../config/env.js";
 import { compressImageFile, getStorefrontBaseUrl } from "../../utils/storefront";
 import { fallbackCategoryTree, flattenCategoryTree } from "../../data/category-data";
 import { allProducts } from "../../data/storefront-content";
@@ -678,9 +679,7 @@ function BrowseCategoriesConfigure({ section, refreshToken = 0 }) {
     try {
       const response = await uploadAdminImage(file);
       const uploadedUrl = response.data?.data?.url || "";
-      const imageUrl = uploadedUrl.startsWith("/uploads/")
-        ? `http://localhost:4000${uploadedUrl}`
-        : uploadedUrl;
+      const imageUrl = resolveUploadUrl(uploadedUrl);
 
       if (!imageUrl) throw new Error("Image upload did not return a URL");
       updateBrowseEntry(categoryId, { imageUrl });
@@ -2030,7 +2029,7 @@ function FeaturedBrandsConfigure({ section, refreshToken = 0 }) {
     try {
       const response = await uploadAdminImage(file);
       const uploadedUrl = response.data?.data?.url || "";
-      const imageUrl = uploadedUrl.startsWith("/uploads/") ? `http://localhost:4000${uploadedUrl}` : uploadedUrl;
+      const imageUrl = resolveUploadUrl(uploadedUrl);
       if (!imageUrl) throw new Error("Image upload did not return a URL");
       updateBrand(brandId, { logoUrl: imageUrl });
       setMessage("Brand logo uploaded successfully.");
@@ -2359,8 +2358,7 @@ function getAdminMediaPreviewUrl(value) {
   const url = String(value || "").trim();
   if (!url || /^(data:|https?:|blob:)/i.test(url)) return url;
   if (url.startsWith("/im" + "ages/")) return "";
-  if (url.startsWith("/uploads/")) return `http://localhost:4000${url}`;
-  return url;
+  return resolveUploadUrl(url);
 }
 
 function AdminPreviewImage({ src, alt, style }) {
@@ -2518,9 +2516,7 @@ function HeroBannerConfigure({ section, refreshToken = 0 }) {
     try {
       const response = isVideo ? await uploadAdminMedia(file) : await uploadAdminImage(file);
       const uploadedUrl = response.data?.data?.url || "";
-      const mediaUrl = uploadedUrl.startsWith("/uploads/")
-        ? `http://localhost:4000${uploadedUrl}`
-        : uploadedUrl;
+      const mediaUrl = resolveUploadUrl(uploadedUrl);
 
       if (!mediaUrl) throw new Error("Media upload did not return a URL");
       updateBannerFields(bannerId, {
@@ -2588,9 +2584,7 @@ function HeroBannerConfigure({ section, refreshToken = 0 }) {
     try {
       const response = isVideo ? await uploadAdminMedia(file) : await uploadAdminImage(file);
       const uploadedUrl = response.data?.data?.url || "";
-      const mediaUrl = uploadedUrl.startsWith("/uploads/")
-        ? `http://localhost:4000${uploadedUrl}`
-        : uploadedUrl;
+      const mediaUrl = resolveUploadUrl(uploadedUrl);
 
       if (!mediaUrl) throw new Error("Media upload did not return a URL");
       updateNewBannerFields({

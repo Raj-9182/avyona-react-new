@@ -10,6 +10,7 @@ import {
   uploadGuestReviewMedia
 } from "../api/productApi";
 import { submitCustomerReview as submitCustomerReviewApi, uploadCustomerReviewMedia } from "../api/customerApi";
+import { API_MEDIA_ORIGIN } from "../config/env.js";
 import ProductCard from "../components/product/ProductCard";
 import { categoryRouteMap } from "../data/storefront-content";
 import {
@@ -132,9 +133,7 @@ function normalizeBackendProduct(product) {
 function resolveReviewMediaUrl(url) {
   const value = String(url || "").trim();
   if (!value || value.startsWith("http") || value.startsWith("data:")) return value;
-  const apiBase = import.meta.env.VITE_API_BASE_URL || "http://localhost:4000/api/v1";
-  const assetBase = apiBase.replace(/\/api\/v1\/?$/, "");
-  return `${assetBase}${value.startsWith("/") ? value : `/${value}`}`;
+  return `${API_MEDIA_ORIGIN}${value.startsWith("/") ? value : `/${value}`}`;
 }
 
 function renderStars(rating) {
